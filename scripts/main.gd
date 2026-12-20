@@ -13,6 +13,7 @@ var clue_nodes: Array[Node3D] = []
 var collected_clues: Array[String] = []
 
 func _ready():
+    process_mode = Node.PROCESS_MODE_ALWAYS
     add_to_group("game")
     _build_world()
     _build_player()
