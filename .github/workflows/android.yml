@@ -29,7 +29,7 @@ jobs:
           yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses || true
           sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           mkdir -p "$HOME/.android" "$HOME/.config/godot"
-          cat > "$HOME/.config/godot/editor_settings-4.tres" <<'EOF'
+          cat > "$HOME/.config/godot/editor_settings-4.4.tres" <<'EOF'
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
@@ -37,6 +37,7 @@ jobs:
           export/android/android_sdk_path = "/usr/lib/android-sdk"
           export/android/build_tools_version = "35.0.0"
           EOF
+          cp "$HOME/.config/godot/editor_settings-4.4.tres" "$HOME/.config/godot/editor_settings-4.tres"
           keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
           test -s "$HOME/.android/debug.keystore"
       - name: Import and validate Godot project
