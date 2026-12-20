@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b10"><title>اتاق ۱۳ | ROOM 13</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080a0f;color:#e8e4dc;font-family:Tahoma,'Noto Naskh Arabic',sans-serif;overflow:hidden}
+#game{height:100dvh;position:relative;background:radial-gradient(ellipse at 50% 42%,#343333 0,#17191c 38%,#08090d 80%);overflow:hidden}
+#scene{position:absolute;inset:0;background:linear-gradient(180deg,#090b10 0%,#1d2024 42%,#111316 43%,#090a0d 100%)}
+.wall{position:absolute;inset:0 0 42% 0;background:repeating-linear-gradient(90deg,transparent 0 95px,#0005 96px 99px),linear-gradient(110deg,#25282b,#111316 55%,#292725);border-bottom:7px solid #090a0c}
+.floor{position:absolute;bottom:0;height:44%;width:100%;background:repeating-linear-gradient(0deg,#151719 0 34px,#202326 35px 37px),linear-gradient(90deg,#090a0c,#25282b,#090a0c);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.door{position:absolute;left:13%;top:12%;width:25%;height:44%;border:8px solid #090a0b;background:linear-gradient(90deg,#18120f,#30231b,#100e0d);box-shadow:0 0 25px #000}
+.door:after{content:"";position:absolute;right:13%;top:55%;width:8px;height:8px;border-radius:50%;background:#c2a16b;box-shadow:0 0 9px #c2a16b}
+.window{position:absolute;right:12%;top:13%;width:31%;height:35%;border:9px solid #090b0e;background:linear-gradient(160deg,#111c2a,#394454 50%,#10141a);box-shadow:0 0 35px #6b819333}
+.window:before,.window:after{content:"";position:absolute;background:#080b10}.window:before{width:5px;height:100%;left:50%}.window:after{height:5px;width:100%;top:50%}
+.desk{position:absolute;right:22%;bottom:32%;width:38%;height:11%;background:#30251e;border:5px solid #0b0b0b;box-shadow:0 18px 0 -7px #171310}
+.lamp{position:absolute;right:36%;bottom:43%;width:9px;height:80px;background:#111}.lamp:before{content:"";position:absolute;top:-10px;left:-20px;width:48px;height:20px;background:#a58a5b;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);box-shadow:0 0 40px 12px #b58c4a66}
+.hero{position:absolute;bottom:15%;left:47%;width:38px;height:83px;transform:translateX(-50%);z-index:5}
+.hero .head{position:absolute;top:0;left:9px;width:22px;height:24px;border-radius:45%;background:#9a7966;border:2px solid #161414}
+.hero .coat{position:absolute;top:22px;left:2px;width:35px;height:51px;background:linear-gradient(90deg,#10151a,#39434b,#11161b);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.hero:after{content:"";position:absolute;bottom:0;left:6px;width:9px;height:16px;background:#08090b;box-shadow:16px 0 #08090b}
+.hud{position:absolute;z-index:10;top:0;left:0;right:0;padding:16px 18px;background:linear-gradient(#050609d9,transparent);display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;letter-spacing:2px;color:#c5a36d}.chapter{font-size:12px;color:#aaa}
+#subtitle{position:absolute;z-index:8;top:75px;left:8%;right:8%;text-align:center;color:#c8bda9;text-shadow:0 2px 6px #000;font-size:13px}
+#panel{position:absolute;z-index:20;bottom:0;left:0;right:0;padding:18px 18px 24px;background:linear-gradient(transparent,#07090df5 14%);min-height:220px}
+#narrative{background:#12161cdd;border:1px solid #45413a;border-radius:13px;padding:13px 15px;line-height:1.9;font-size:14px;min-height:65px;box-shadow:0 10px 35px #0008}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+button{font:600 13px Vazirmatn,Tahoma;background:#242a30;color:#eee;border:1px solid #55504a;border-radius:10px;padding:12px 8px;min-height:45px}
+button:active{background:#5a4932}button.primary{background:#735b38;border-color:#b89a69}
+#overlay{position:absolute;z-index:30;inset:0;background:#050609f2;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center}
+.card{max-width:440px;width:100%}.logo{font-size:48px;font-weight:800;letter-spacing:5px;color:#c6a16b;text-shadow:0 0 28px #a37d4566}.tag{color:#aaa;font-size:13px;margin:6px 0 28px}.card h2{font-size:20px}.card p{line-height:2;color:#c5c1b9;font-size:14px}
+input{width:100%;padding:12px;background:#15191f;color:#fff;border:1px solid #555;border-radius:9px;font:16px Vazirmatn;text-align:center;letter-spacing:5px}
+.small{font-size:11px;color:#858585;margin-top:14px}
+#toast{position:absolute;z-index:40;top:20%;left:10%;right:10%;text-align:center;color:#d8b77d;display:none}
+</style></head>
+<body><main id="game"><div id="scene"><div class="wall"></div><div class="floor"></div><div class="door"></div><div class="window"></div><div class="desk"></div><div class="lamp"></div><div class="hero"><div class="head"></div><div class="coat"></div></div></div>
+<div class="hud"><div><div class="brand">ROOM 13</div><div class="chapter" id="chapter">پرونده اول · هتل خاموش</div></div><div class="chapter">ذخیره خودکار <span style="color:#91b58c">●</span></div></div>
+<div id="subtitle">باران می‌بارد؛ هتل باید سال‌ها پیش تخلیه می‌شد.</div>
+<div id="panel"><div id="narrative">...</div><div class="actions" id="actions"></div></div><div id="toast"></div>
+<div id="overlay"><div class="card"><div class="logo">ROOM 13</div><div class="tag">اتاقی که نباید وجود داشته باشد</div><h2>پرونده اول: آخرین شیفت</h2><p>ساعت ۲:۱۳ بامداد است. کارآگاه آرمان وارد هتل متروکه‌ای می‌شود تا ناپدیدشدن مسئول پذیرش را بررسی کند. تلفن لابی هنوز زنگ می‌زند.</p><button class="primary" onclick="startGame()">شروع پرونده</button><button onclick="resetGame()">شروع از ابتدا</button><div class="small">نسخه آزمایشی قابل بازی · کاملاً آفلاین · پیشرفت روی همین دستگاه ذخیره می‌شود</div></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let state={step:0,clues:[],code:"",ending:""};
+const story=[
+{t:"لابی بوی چوب خیس و گردوغبار می‌دهد. تلفن روی میز پذیرش زنگ می‌خورد. پشت شیشه، سایه‌ای از راهرو عبور می‌کند.",a:[["پاسخ دادن به تلفن",1],["بررسی میز پذیرش",2],["رفتن به راهرو",3]]},
+{t:"صدای خش‌دار زنی می‌گوید: «آرمان... این بار در رو باز نکن.» تماس قطع می‌شود. هیچ‌کس نباید اسم تو را بداند.",a:[["بررسی میز پذیرش",2],["بررسی در ورودی",3]]},
+{t:"دفتر ثبت مهمانان باز مانده است. نام آخرین مهمان با جوهر خیس پاک شده؛ اما اثر فشار قلم روی کاغذ مانده است.",a:[["خواندن اثر نوشته",4],["بررسی کشوی قفل‌شده",5],["بازگشت به لابی",0]]},
+{t:"راهرو به سه سمت می‌رود. چراغ اضطراری چشمک می‌زند. روی دیوار با ناخن نوشته‌اند: «۱۳ وجود ندارد».",a:[["درِ اتاق ۱۲",6],["درِ اتاق ۱۴",7],["بازگشت به لابی",0]]},
+{t:"با مداد روی کاغذ سایه می‌اندازی. نام آشکار می‌شود: «آرمان نادری». تاریخ ورود: امشب. امضای توست.",a:[["ثبت سرنخ در پرونده",8]]},
+{t:"کشو یک قفل چهاررقمی دارد. کنار آن یادداشتی است: «ساعتی که همه‌چیز شروع شد».",a:[["وارد کردن رمز",9],["بازگشت",2]]},
+{t:"اتاق ۱۲ خالی است؛ تخت مرتب، لیوان چای هنوز گرم. ضبط‌صوتی روشن می‌شود: «او همیشه فکر می‌کرد کارآگاه است.»",a:[["گوش دادن به نوار",10],["بازگشت به راهرو",3]]},
+{t:"اتاق ۱۴ از داخل قفل است. زیر در، عکس قدیمی تو و مردی ناشناس افتاده. پشت عکس نوشته: «شاهد، خودت هستی».",a:[["برداشتن عکس",11],["بازگشت به راهرو",3]]},
+{t:"سرنخ ثبت شد. خاطره‌ای مبهم از همین لابی داری؛ انگار قبلاً اینجا بوده‌ای، اما نمی‌دانی چه زمانی.",a:[["بررسی کشو",5],["رفتن به اتاق ۱۲",6],["رفتن به اتاق ۱۴",7]]},
+{t:"روی یادداشت، ساعت ۲:۱۳ نوشته شده. رمز را وارد کن.",a:[["ورود رمز",12],["بازگشت",2]]},
+{t:"صدای ضبط‌شده، صدای خود توست: «اگر این نوار را پیدا کردی، یعنی دوباره فراموش کرده‌ای.»",a:[["نگه‌داشتن نوار",13],["خاموش کردن ضبط",13]]},
+{t:"عکس را برمی‌داری. مرد ناشناس همان مسئول پذیرش است؛ اما پشت عکس تاریخ پانزده سال قبل دیده می‌شود.",a:[["ثبت عکس",8]]},
+{t:"قفل با صدای سنگینی باز می‌شود. داخل کشو کلیدی با برچسب ۱۳ و یک پرونده پزشکی به نام آرمان نادری است.",a:[["باز کردن پرونده",14]]},
+{t:"پرونده می‌گوید تو پانزده سال پیش در همین هتل بستری بوده‌ای. مسئول پذیرش، درمانگر تو بوده؛ نه قربانی.",a:[["مواجهه با حقیقت",15]]},
+{t:"در آینه لابی، انعکاس تو با تأخیر حرکت می‌کند. صدای تلفن دوباره بلند می‌شود. روی برگه نوشته: «یک نفر باید این چرخه را تمام کند.»",a:[["پاسخ به تماس آخر",16],["خروج از هتل",17]]},
+{t:"صدای درمانگر: «آرمان، تو آن شب شاهد قتل نبودی. تو عامل حادثه بودی؛ اما خاطره را دفن کردی.»",a:[["پذیرفتن حقیقت",18],["انکار حقیقت",19]]},
+{t:"درِ خروج باز می‌شود؛ اما راهرو دوباره به لابی می‌رسد. چرخه هنوز تمام نشده است.",a:[["بررسی پرونده پزشکی",14]]},
+{t:"تو از هتل بیرون می‌روی. باران بند آمده، اما پرونده بسته نشده است. شاید حقیقت را نخواستی بدانی.",a:[["دیدن پایان",20]]},
+{t:"پایان: اعتراف. آرمان حقیقت را می‌پذیرد و برای اولین بار اتاق ۱۳ را می‌بیند؛ اتاقی که تمام مدت درون ذهنش بوده است.",a:[["پایان بازی",21]]},
+{t:"پایان: انکار. آرمان پرونده را می‌سوزاند. صبح روز بعد، نام او در دفتر مهمانان دوباره ثبت می‌شود: ساعت ورود ۲:۱۳.",a:[["پایان بازی",21]]},
+{t:"پایان مبهم: آرمان هتل را ترک می‌کند، اما تلفن همراهش زنگ می‌خورد. صدای خودش می‌گوید: «به هیچ‌کس اعتماد نکن... حتی به خودت.»",a:[["پایان بازی",21]]},
+{t:"پرونده اول به پایان رسید. این نسخه شامل مقدمه و مسیر اصلی پرونده است. ادامه داستان می‌تواند با پرونده‌های تازه گسترش پیدا کند.",a:[["بازگشت به منو",22]]}
+];
+function save(){try{localStorage.setItem("room13save",JSON.stringify(state))}catch(e){}}
+function render(n){state.step=n;save();let s=story[n];$("narrative").textContent=s.t;$("actions").innerHTML="";
+s.a.forEach(([label,to])=>{let b=document.createElement("button");b.textContent=label;b.onclick=()=>{if(to===9||to===12){codePrompt(to);return}if(to===8&&!state.clues.includes("اثر نام"))state.clues.push("اثر نام");if(to===11&&!state.clues.includes("عکس"))state.clues.push("عکس");if(to===13&&!state.clues.includes("نوار"))state.clues.push("نوار");render(to)};$("actions").appendChild(b)})}
+function codePrompt(back){$("narrative").textContent="رمز چهاررقمی را وارد کن. سرنخ: ساعت شروع حادثه، ۲:۱۳."; $("actions").innerHTML='<input id="code" inputmode="numeric" maxlength="4" placeholder="••••"><button class="primary" onclick="checkCode('+back+')">بررسی رمز</button><button onclick="render(5)">بازگشت</button>'}
+function checkCode(back){let v=$("code").value;if(v==="0213"){render(12)}else{toast("رمز اشتباه است. به سرنخ ساعت توجه کن.");}}
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+function startGame(){$("overlay").style.display="none";let old=localStorage.getItem("room13save");if(old){try{state=JSON.parse(old)}catch(e){state={step:0,clues:[]}}}render(state.step||0)}
+function resetGame(){localStorage.removeItem("room13save");state={step:0,clues:[]};$("overlay").style.display="none";render(0)}
+if(localStorage.getItem("room13save")){$("overlay").querySelector("h2").textContent="ادامه پرونده";$("overlay").querySelector("button").textContent="ادامه بازی"}
+</script></body></html>
