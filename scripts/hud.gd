@@ -20,6 +20,7 @@ var move_base: ColorRect
 var move_knob: ColorRect
 
 func _ready():
+    process_mode = Node.PROCESS_MODE_ALWAYS
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(root)
@@ -43,10 +44,10 @@ func _ready():
     message_label.add_theme_font_size_override("font_size", 22)
     message_label.add_theme_color_override("font_color", Color(1.0, 0.83, 0.58))
     root.add_child(message_label)
-    _make_button(root, "تعامل", Vector2(-190, -150), "interact")
-    _make_button(root, "دویدن", Vector2(-190, -235), "run")
-    _make_button(root, "چراغ‌قوه", Vector2(24, -150), "light")
-    _make_button(root, "مکث", Vector2(24, -235), "pause")
+    _make_button(root, "تعامل", Vector2(24, -150), "interact")
+    _make_button(root, "دویدن", Vector2(24, -235), "run")
+    _make_button(root, "چراغ‌قوه", Vector2(-166, -150), "light")
+    _make_button(root, "مکث", Vector2(-166, -235), "pause")
     var hint := Label.new()
     hint.text = "حرکت: سمت چپ  |  چرخش دوربین: سمت راست"
     hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
