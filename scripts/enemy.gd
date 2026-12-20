@@ -45,8 +45,8 @@ func _physics_process(delta):
 
     if distance > attack_distance:
         var dir := to_player.normalized()
-        var urgency := 1.0 + clamp((12.0 - distance) / 12.0, 0.0, 0.65)
-        var desired_speed := base_speed * urgency
+        var urgency: float = 1.0 + clampf((12.0 - distance) / 12.0, 0.0, 0.65)
+        var desired_speed: float = base_speed * urgency
         velocity.x = move_toward(velocity.x, dir.x * desired_speed, 4.5 * delta)
         velocity.z = move_toward(velocity.z, dir.z * desired_speed, 4.5 * delta)
         if is_on_floor():
