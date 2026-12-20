@@ -10,8 +10,7 @@ var clue_count := 0
 var game_over := false
 var ending := 0
 var clue_nodes: Array[Node3D] = []
-var door_open := false
-var ambient: AudioStreamPlayer
+var collected_clues: Array[String] = []
 
 func _ready():
     add_to_group("game")
@@ -21,6 +20,7 @@ func _ready():
     _build_clues()
     _build_enemy()
     _load_save()
+    hud.set_clues(clue_count)
     hud.show_message("هتل متروکه است... سه مدرک را پیدا کن و حقیقت را کشف کن.")
 
 func _build_world():
@@ -55,13 +55,13 @@ func _build_world():
         light.omni_range = 7
         light.shadow_enabled = true
         add_child(light)
-    # Room partitions and a locked evidence room
     _box("اتاق چپ ۱۲",Vector3(-7,2,-9),Vector3(8,4,0.35),Color(0.1,0.09,0.095))
     _box("اتاق راست ۱۴",Vector3(7,2,-16),Vector3(8,4,0.35),Color(0.1,0.09,0.095))
     _box("دیوار انتهایی",Vector3(0,2,-23.8),Vector3(22,4,0.4),Color(0.07,0.065,0.07))
     _box("در اتاق ۱۳",Vector3(0,1.5,-21.5),Vector3(2.4,3,0.25),Color(0.19,0.045,0.04))
     for i in range(7):
-        var stain := _box("لکه",Vector3(randf_range(-8,8),0.012,randf_range(-19,18)),Vector3(randf_range(0.25,1.2),0.025,randf_range(0.2,0.8)),Color(0.08,0.018,0.022))
+        var stain := _box("لکه",Vector3(0,0.012,0),Vector3(0.7,0.025,0.45),Color(0.08,0.018,0.022))
+        stain.position = Vector3(randf_range(-8,8),0.012,randf_range(-19,18))
         stain.rotation.y = randf_range(0,PI)
 
 func _box(n: String, pos: Vector3, size: Vector3, color: Color) -> StaticBody3D:
@@ -128,10 +128,13 @@ func _create_clue(n: String, pos: Vector3, description: String):
 func _collect_clue(item: Area3D):
     if item.get_meta("taken"): return
     item.set_meta("taken",true)
+    var clue_name := String(item.name)
+    var description := String(item.get_meta("description"))
+    collected_clues.append(clue_name)
     item.queue_free()
-    clue_count += 1
+    clue_count = collected_clues.size()
     hud.set_clues(clue_count)
-    hud.show_message(str(item.name) + " پیدا شد. " + str(item.get_meta("description")))
+    hud.show_message(clue_name + " پیدا شد. " + description)
     _save_game()
     if clue_count == 1:
         enemy.active = true
@@ -143,7 +146,7 @@ func _build_enemy():
     enemy = EnemyScript.new()
     enemy.position = Vector3(0,0.1,-19)
     enemy.target = player
-    enemy.active = false
+    enemy.active = clue_count > 0
     add_child(enemy)
 
 func _process(_delta):
@@ -172,10 +175,10 @@ func _show_ending():
     if game_over: return
     game_over = true
     enemy.active = false
-    ending = 1 if clue_count == 3 else 0
+    ending = 1
     var panel := AcceptDialog.new()
     panel.title = "پایان پرونده ۱۳"
-    panel.dialog_text = "حقیقت آشکار شد: مظنون و کارآگاه یک نفرند.\n\nپایان اول: بیداری.\nبرای تجربه مسیر دیگر، بازی را از نو آغاز کن."
+    panel.dialog_text = "حقیقت آشکار شد: مظنون و کارآگاه یک نفرند.\n\nپایان اول: بیداری.\nبرای شروع دوباره تأیید کن."
     panel.confirmed.connect(func(): _restart())
     add_child(panel)
     panel.popup_centered()
@@ -184,6 +187,9 @@ func _show_ending():
 func caught_by_shadow():
     if game_over: return
     game_over = true
+    enemy.active = false
+    ending = 2
+    _save_game()
     var panel := AcceptDialog.new()
     panel.title = "او تو را پیدا کرد"
     panel.dialog_text = "سایه به تو رسید... این پایان کابوس است.\nبرای تلاش دوباره تأیید کن."
@@ -192,20 +198,35 @@ func caught_by_shadow():
     panel.popup_centered()
 
 func _restart():
+    collected_clues.clear()
+    clue_count = 0
+    ending = 0
+    _save_game()
+    get_tree().paused = false
     get_tree().reload_current_scene()
 
 func _save_game():
     var f := FileAccess.open("user://room13_save.json",FileAccess.WRITE)
     if f:
-        f.store_string(JSON.stringify({"clues":clue_count,"ending":ending}))
+        f.store_string(JSON.stringify({"clues":collected_clues,"ending":ending}))
         f.close()
 
 func _load_save():
     if not FileAccess.file_exists("user://room13_save.json"): return
     var f := FileAccess.open("user://room13_save.json",FileAccess.READ)
-    if f:
-        var data = JSON.parse_string(f.get_as_text())
-        if data is Dictionary:
-            # Evidence is deliberately reset on a fresh chapter start; save tracks best progress.
-            clue_count = 0
-        f.close()
+    if not f: return
+    var data = JSON.parse_string(f.get_as_text())
+    f.close()
+    if not data is Dictionary: return
+    var saved = data.get("clues", [])
+    if saved is Array:
+        for clue_name in saved:
+            collected_clues.append(String(clue_name))
+    clue_count = mini(collected_clues.size(), 3)
+    ending = int(data.get("ending", 0))
+    for item in clue_nodes:
+        if collected_clues.has(String(item.name)):
+            item.queue_free()
+            item.set_meta("taken", true)
+    if is_instance_valid(enemy):
+        enemy.active = clue_count > 0
