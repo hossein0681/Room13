@@ -79,7 +79,7 @@ func _make_button(root: Control, title: String, offset: Vector2, kind: String):
         "light": b.pressed.connect(func(): flashlight_requested = true)
         "pause": b.pressed.connect(func(): pause_requested = true)
 
-func _input(event):
+func _unhandled_input(event):
     if event is InputEventScreenTouch:
         if event.pressed:
             if event.position.x < get_viewport().get_visible_rect().size.x * 0.48 and left_touch == -1:
