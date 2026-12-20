@@ -163,7 +163,7 @@ func _process(_delta):
         hud.pause_requested = false
         get_tree().paused = not get_tree().paused
         if not get_tree().paused: hud.show_message("بازی ادامه دارد.")
-    var near_exit := player.global_position.z < -19.0 and abs(player.global_position.x) < 2.2
+    var near_exit: bool = player.global_position.z < -19.0 and abs(player.global_position.x) < 2.2
     if near_exit:
         if clue_count >= 3:
             _show_ending()
