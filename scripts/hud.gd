@@ -18,6 +18,8 @@ var clue_label: Label
 var message_label: Label
 var move_base: ColorRect
 var move_knob: ColorRect
+var joystick_base: Panel
+var joystick_thumb: Panel
 
 func _ready():
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -57,6 +59,30 @@ func _ready():
     hint.add_theme_font_size_override("font_size", 14)
     hint.add_theme_color_override("font_color", Color(0.55,0.6,0.66))
     root.add_child(hint)
+    _build_joystick(root)
+
+func _build_joystick(root: Control):
+    joystick_base = Panel.new()
+    joystick_base.size = Vector2(132, 132)
+    joystick_base.position = Vector2(28, -172)
+    joystick_base.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+    var base_style := StyleBoxFlat.new()
+    base_style.bg_color = Color(0.12, 0.15, 0.19, 0.42)
+    base_style.border_color = Color(0.65, 0.72, 0.8, 0.55)
+    base_style.set_border_width_all(2)
+    base_style.set_corner_radius_all(66)
+    joystick_base.add_theme_stylebox_override("panel", base_style)
+    root.add_child(joystick_base)
+    joystick_thumb = Panel.new()
+    joystick_thumb.size = Vector2(54, 54)
+    joystick_thumb.position = Vector2(39, 39)
+    var thumb_style := StyleBoxFlat.new()
+    thumb_style.bg_color = Color(0.72, 0.78, 0.85, 0.72)
+    thumb_style.border_color = Color(0.92, 0.95, 1.0, 0.8)
+    thumb_style.set_border_width_all(2)
+    thumb_style.set_corner_radius_all(27)
+    joystick_thumb.add_theme_stylebox_override("panel", thumb_style)
+    joystick_base.add_child(joystick_thumb)
 
 func _make_button(root: Control, title: String, offset: Vector2, kind: String):
     var b := Button.new()
@@ -86,6 +112,9 @@ func _unhandled_input(event):
                 left_touch = event.index
                 left_origin = event.position
                 left_current = event.position
+                var base_pos := event.position - Vector2(66, 66)
+                joystick_base.position = Vector2(clamp(base_pos.x, 12, get_viewport().get_visible_rect().size.x * 0.43 - 132), clamp(base_pos.y, 90, get_viewport().get_visible_rect().size.y - 144))
+                joystick_thumb.position = Vector2(39, 39)
             elif right_touch == -1:
                 right_touch = event.index
                 right_last = event.position
@@ -93,18 +122,27 @@ func _unhandled_input(event):
             if event.index == left_touch:
                 left_touch = -1
                 move_vector = Vector2.ZERO
+                joystick_thumb.position = Vector2(39, 39)
             if event.index == right_touch:
                 right_touch = -1
     elif event is InputEventScreenDrag:
         if event.index == left_touch:
             left_current = event.position
-            var delta := (left_current - left_origin) / 72.0
+            var offset: Vector2 = event.position - left_origin
+            if offset.length() > 48.0:
+                offset = offset.normalized() * 48.0
+            joystick_thumb.position = Vector2(39, 39) + offset
+            var delta := (event.position - left_origin) / 72.0
             move_vector = Vector2(clamp(delta.x,-1,1), clamp(delta.y,-1,1))
         elif event.index == right_touch:
             look_delta += event.relative
 
 func _process(_delta):
     if left_touch != -1:
+        var offset: Vector2 = left_current - left_origin
+        if offset.length() > 48.0:
+            offset = offset.normalized() * 48.0
+        joystick_thumb.position = Vector2(39, 39) + offset
         var d := (left_current-left_origin)/72.0
         move_vector = Vector2(clamp(d.x,-1,1),clamp(d.y,-1,1))
     else:
