@@ -112,7 +112,7 @@ func _physics_process(delta):
     var horizontal_speed := Vector2(velocity.x, velocity.z).length()
     if horizontal_speed > 0.15:
         walk_phase += delta * (11.0 if speed == sprint_speed else 7.5)
-        var swing := sin(walk_phase) * clamp(horizontal_speed / sprint_speed, 0.0, 1.0) * 0.62
+        var swing: float = sin(walk_phase) * clampf(horizontal_speed / sprint_speed, 0.0, 1.0) * 0.62
         left_arm.rotation.x = swing
         right_arm.rotation.x = -swing
         left_leg.rotation.x = -swing * 0.8
