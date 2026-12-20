@@ -10,15 +10,15 @@ jobs:
       image: barichello/godot-ci:4.4.1
     steps:
       - uses: actions/checkout@v4
-      - name: Install Java and Android export templates
+      - name: Install Android SDK components
         run: |
           apt-get update
           apt-get install -y openjdk-17-jdk unzip wget
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          wget -q https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz -O /tmp/templates.tpz
-          unzip -q /tmp/templates.tpz -d /tmp/godot-templates
-          cp /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
+          export ANDROID_HOME=/usr/lib/android-sdk
+          export ANDROID_SDK_ROOT=/usr/lib/android-sdk
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses || true
+          sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
           mkdir -p "$HOME/.android" "$HOME/.config/godot"
           cat > "$HOME/.config/godot/editor_settings-4.tres" <<'EOF'
           [gd_resource type="EditorSettings" format=3]
@@ -28,14 +28,13 @@ jobs:
           export/android/android_sdk_path = "/usr/lib/android-sdk"
           EOF
           keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
-      - name: Import project and install Android build template
+      - name: Import and validate Godot project
         env:
           JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
           ANDROID_HOME: /usr/lib/android-sdk
           ANDROID_SDK_ROOT: /usr/lib/android-sdk
         run: |
           godot --headless --editor --path . --quit
-          godot --headless --editor --path . --install-android-build-template --quit
       - name: Export Android APK
         env:
           JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
@@ -44,6 +43,7 @@ jobs:
         run: |
           mkdir -p build
           godot --headless --path . --export-debug "Android" build/ROOM13.apk
+          test -s build/ROOM13.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
