@@ -11,6 +11,7 @@ var game_over := false
 var ending := 0
 var clue_nodes: Array[Node3D] = []
 var collected_clues: Array[String] = []
+var door_warning_shown := false
 
 func _ready():
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -162,9 +163,15 @@ func _process(_delta):
         hud.pause_requested = false
         get_tree().paused = not get_tree().paused
         if not get_tree().paused: hud.show_message("بازی ادامه دارد.")
-    if player.global_position.z < -19.0 and abs(player.global_position.x) < 2.2:
-        if clue_count >= 3: _show_ending()
-        else: hud.show_message("در قفل است. هنوز همه سرنخ‌ها را پیدا نکرده‌ای.")
+    var near_exit := player.global_position.z < -19.0 and abs(player.global_position.x) < 2.2
+    if near_exit:
+        if clue_count >= 3:
+            _show_ending()
+        elif not door_warning_shown:
+            door_warning_shown = true
+            hud.show_message("در قفل است. هنوز همه سرنخ‌ها را پیدا نکرده‌ای.")
+    else:
+        door_warning_shown = false
 
 func _interact():
     if clue_count >= 3 and player.global_position.z < -17:
