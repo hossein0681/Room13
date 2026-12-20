@@ -27,7 +27,7 @@ jobs:
           export ANDROID_HOME=/usr/lib/android-sdk
           export ANDROID_SDK_ROOT=/usr/lib/android-sdk
           yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses || true
-          sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-33" "platforms;android-35" "build-tools;33.0.2" "build-tools;35.0.0"
           mkdir -p "$HOME/.android" "$HOME/.config/godot"
           cat > "$HOME/.config/godot/editor_settings-4.4.tres" <<'EOF'
           [gd_resource type="EditorSettings" format=3]
