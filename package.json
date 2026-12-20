@@ -1,0 +1,12 @@
+{
+  "name": "room13",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ROOM 13 Persian detective mystery game",
+  "scripts": {
+    "build": "cordova build android --release"
+  },
+  "devDependencies": {
+    "cordova": "^12.0.0"
+  }
+}
