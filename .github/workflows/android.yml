@@ -40,6 +40,14 @@ jobs:
           cp "$HOME/.config/godot/editor_settings-4.4.tres" "$HOME/.config/godot/editor_settings-4.tres"
           keytool -genkeypair -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
           test -s "$HOME/.android/debug.keystore"
+          echo "=== Android SDK build-tools ==="
+          ls -la "$ANDROID_HOME/build-tools" || true
+          echo "=== Android SDK platforms ==="
+          ls -la "$ANDROID_HOME/platforms" || true
+          echo "=== SDK packages ==="
+          sdkmanager --sdk_root="$ANDROID_HOME" --list_installed | tail -80
+          echo "=== Godot editor settings ==="
+          cat "$HOME/.config/godot/editor_settings-4.4.tres"
       - name: Import and validate Godot project
         env:
           JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
