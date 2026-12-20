@@ -44,10 +44,10 @@ func _ready():
     message_label.add_theme_font_size_override("font_size", 22)
     message_label.add_theme_color_override("font_color", Color(1.0, 0.83, 0.58))
     root.add_child(message_label)
-    _make_button(root, "تعامل", Vector2(-166, -150), "interact")
-    _make_button(root, "دویدن", Vector2(-166, -235), "run")
-    _make_button(root, "چراغ‌قوه", Vector2(24, -150), "light")
-    _make_button(root, "مکث", Vector2(24, -235), "pause")
+    _make_button(root, "تعامل", Vector2(24, -150), "interact")
+    _make_button(root, "دویدن", Vector2(24, -235), "run")
+    _make_button(root, "چراغ‌قوه", Vector2(-166, -150), "light")
+    _make_button(root, "مکث", Vector2(-166, -235), "pause")
     var hint := Label.new()
     hint.text = "حرکت: سمت چپ  |  چرخش دوربین: سمت راست"
     hint.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -62,7 +62,8 @@ func _make_button(root: Control, title: String, offset: Vector2, kind: String):
     var b := Button.new()
     b.text = title
     b.size = Vector2(142, 62)
-    b.anchor_left = 1.0 if offset.x > 0 else 0.0
+    var on_right := kind == "light" or kind == "pause"
+    b.anchor_left = 1.0 if on_right else 0.0
     b.anchor_right = b.anchor_left
     b.anchor_top = 1.0
     b.anchor_bottom = 1.0
