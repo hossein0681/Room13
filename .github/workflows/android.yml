@@ -1,4 +1,8 @@
 name: Build ROOM 13 3D Android
+concurrency:
+  group: room13-android-build
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
