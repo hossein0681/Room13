@@ -112,7 +112,7 @@ func _unhandled_input(event):
                 left_touch = event.index
                 left_origin = event.position
                 left_current = event.position
-                var base_pos := event.position - Vector2(66, 66)
+                var base_pos: Vector2 = event.position - Vector2(66, 66)
                 var viewport_size := get_viewport().get_visible_rect().size
                 var clamped_base := Vector2(clamp(base_pos.x, 12.0, viewport_size.x * 0.43 - 132.0), clamp(base_pos.y, 90.0, viewport_size.y - 144.0))
                 joystick_base.position = Vector2(clamped_base.x, clamped_base.y - viewport_size.y)
@@ -134,7 +134,7 @@ func _unhandled_input(event):
             if offset.length() > 48.0:
                 offset = offset.normalized() * 48.0
             joystick_thumb.position = Vector2(39, 39) + offset
-            var delta := (event.position - left_origin) / 72.0
+            var delta: Vector2 = (event.position - left_origin) / 72.0
             move_vector = Vector2(clamp(delta.x,-1,1), clamp(delta.y,-1,1))
         elif event.index == right_touch:
             look_delta += event.relative
